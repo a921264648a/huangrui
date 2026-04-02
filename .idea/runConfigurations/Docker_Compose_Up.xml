@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+    <!--
+        IntelliJ IDEA Docker Compose 執行設定
+        使用 docker-compose.yml 啟動所有服務
+    -->
+    <configuration default="false" name="Docker Compose - Up" type="docker-deploy" factoryName="docker-compose" server-name="Docker">
+        <deployment type="docker-compose">
+            <settings>
+                <option name="sourceFilePath" value="docker-compose.yml" />
+            </settings>
+        </deployment>
+        <method v="2" />
+    </configuration>
+</component>

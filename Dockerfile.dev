@@ -1,0 +1,17 @@
+# ============================================
+# 開發用 Dockerfile - 支援遠端除錯
+# ============================================
+FROM maven:3.9-eclipse-temurin-17-alpine
+
+WORKDIR /app
+
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+
+COPY src ./src
+
+EXPOSE 8080 5005
+
+# 啟用遠端除錯 (suspend=n 表示不等待除錯器連接就啟動)
+ENTRYPOINT ["mvn", "spring-boot:run", \
+    "-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"]
