@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  app:
+    # Build from the local Dockerfile (multi-stage, produces slim runtime image)
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: huangrui-app:local
+
+    container_name: huangrui-app
+
+    environment:
+      - APP_ENV=development
+
+    # Uncomment to expose a port if your app listens on one, e.g.:
+    # ports:
+    #   - "8080:8080"
+
+    # Restart policy during development
+    restart: "no"

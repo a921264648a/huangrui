@@ -1,0 +1,33 @@
+<component name="ProjectRunConfigurationManager">
+  <!--
+    IntelliJ IDEA run configuration: "Run in Docker (Dockerfile)"
+    Requires: Docker plugin enabled in IDEA (bundled since 2022.x)
+
+    This configuration builds the image directly from the Dockerfile and
+    runs the resulting container.  Use this for quick ad-hoc runs without
+    needing docker-compose.
+  -->
+  <configuration default="false"
+                 name="Run in Docker (Dockerfile)"
+                 type="docker-deploy"
+                 factoryName="Dockerfile"
+                 server-name="Docker">
+    <deployment type="dockerfile">
+      <settings>
+        <option name="imageTag"        value="huangrui-app:local" />
+        <option name="buildContextDir" value="$PROJECT_DIR$" />
+        <option name="sourceFilePath"  value="Dockerfile" />
+        <option name="containerName"   value="huangrui-app" />
+        <option name="envVars">
+          <list>
+            <DockerEnvVarImpl>
+              <option name="name"  value="APP_ENV" />
+              <option name="value" value="development" />
+            </DockerEnvVarImpl>
+          </list>
+        </option>
+      </settings>
+    </deployment>
+    <method v="2" />
+  </configuration>
+</component>

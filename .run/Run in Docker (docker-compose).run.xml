@@ -1,0 +1,23 @@
+<component name="ProjectRunConfigurationManager">
+  <!--
+    IntelliJ IDEA run configuration: "Run in Docker (docker-compose)"
+    Requires: Docker plugin enabled in IDEA (bundled since 2022.x)
+
+    This configuration:
+      1. Builds the image via the multi-stage Dockerfile.
+      2. Starts the container with docker-compose up.
+      3. Streams container logs to the IDEA "Run" tool window.
+  -->
+  <configuration default="false"
+                 name="Run in Docker (docker-compose)"
+                 type="docker-deploy"
+                 factoryName="docker-compose.yml"
+                 server-name="Docker">
+    <deployment type="docker-compose.yml">
+      <settings>
+        <option name="sourceFilePath" value="docker-compose.yml" />
+      </settings>
+    </deployment>
+    <method v="2" />
+  </configuration>
+</component>
