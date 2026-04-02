@@ -1,25 +1,26 @@
 # huangrui
 
 這個範例示範如何在 **IntelliJ IDEA** 開發 Java 程式，並把程式跑到**本機 Docker 容器**中。
+專案已內建 **Maven Wrapper**，所以不必先在系統安裝 Maven。
 
 ## 專案內容
 
 - `src/main/java/com/example/App.java`：主程式
 - `src/test/java/com/example/AppTest.java`：單元測試
 - `pom.xml`：Maven 建置設定
+- `mvnw` / `mvnw.cmd`：Maven Wrapper
 - `Dockerfile`：Docker 映像建置檔
 
 ## 需求
 
-- JDK 17
-- Maven 3.9+
-- Docker
+- JDK 17+（本機這裡以 JDK 21 驗證也可正常建置）
+- Docker（需在你的本機啟動，雲端工作機本身不含 Docker）
 - IntelliJ IDEA（建議 Ultimate；Community 也可先用終端機指令操作 Docker）
 
 ## 在 IntelliJ IDEA 執行 Java
 
 1. 用 IntelliJ IDEA 開啟這個專案。
-2. 等待 IDEA 匯入 Maven 專案。
+2. 等待 IDEA 以 Maven Wrapper 匯入 Maven 專案。
 3. 開啟 `src/main/java/com/example/App.java`。
 4. 點 `main()` 左側的執行按鈕。
 5. 看到輸出：
@@ -67,9 +68,15 @@ Hello, Docker from Java running in Docker!
 在專案根目錄執行：
 
 ```bash
-mvn clean package
+./mvnw clean package
 docker build -t java-docker-demo:local .
 docker run --rm java-docker-demo:local
+```
+
+若想在容器中帶入不同名稱：
+
+```bash
+docker run --rm -e APP_NAME=IntelliJ java-docker-demo:local
 ```
 
 ## Dockerfile 說明
@@ -77,7 +84,7 @@ docker run --rm java-docker-demo:local
 這個專案使用多階段建置：
 
 1. **build 階段**
-   - 使用 Maven + Eclipse Temurin 17 編譯程式
+   - 使用 Maven Wrapper + Eclipse Temurin 17 編譯程式
    - 產生 `target/java-docker-demo-1.0.0.jar`
 2. **runtime 階段**
    - 使用較小的 JRE 映像
@@ -96,7 +103,8 @@ java -jar app.jar
 
 ### 2. Maven 匯入失敗
 
-- 確認 IDEA 使用的是 JDK 17
+- 確認 IDEA 使用的是 JDK 17 以上版本
+- 確認專案根目錄中的 `mvnw` 具有可執行權限
 - 在 IDEA 的 Maven 設定中重新載入專案
 
 ### 3. 容器啟動失敗
@@ -109,3 +117,29 @@ docker run --rm java-docker-demo:local
 ```
 
 如果這兩步可行，通常就是 IDEA 的 Docker configuration 需要重新指定連線或 image name。
+
+### 4. 想傳入不同名稱
+
+- 直接在本機執行（不經 Maven，僅快速驗證 Java 類別）：
+
+```bash
+java -cp out com.example.App IntelliJ
+```
+
+- 用 Maven Wrapper 打包後在本機執行：
+
+```bash
+java -jar target/java-docker-demo-1.0.0.jar IntelliJ
+```
+
+- 或容器執行時用參數：
+
+```bash
+docker run --rm java-docker-demo:local IntelliJ
+```
+
+- 或容器執行時用環境變數：
+
+```bash
+docker run --rm -e APP_NAME=IntelliJ java-docker-demo:local
+```
