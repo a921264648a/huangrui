@@ -1,0 +1,16 @@
+# 開發用 Dockerfile — 支援 IDEA 遠端除錯
+FROM eclipse-temurin:17-jdk
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+
+RUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*
+
+RUN mvn dependency:go-offline -B
+
+EXPOSE 8080
+# 遠端除錯埠
+EXPOSE 5005
+
+ENTRYPOINT ["mvn", "spring-boot:run", \
+  "-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"]

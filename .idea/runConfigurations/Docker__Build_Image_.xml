@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Docker: Build Image" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
+    <deployment type="dockerfile">
+      <settings>
+        <option name="sourceFilePath" value="Dockerfile" />
+        <option name="imageTag" value="demo-app:latest" />
+      </settings>
+    </deployment>
+    <method v="2" />
+  </configuration>
+</component>

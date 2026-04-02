@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  # ---- 正式環境 ----
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: demo-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    restart: unless-stopped
+
+  # ---- 開發環境（帶遠端除錯）----
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: demo-app-dev
+    ports:
+      - "8080:8080"
+      - "5005:5005"       # IDEA 遠端除錯埠
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    volumes:
+      - ./src:/app/src    # 掛載原始碼，修改後重啟即可生效
+    profiles:
+      - dev

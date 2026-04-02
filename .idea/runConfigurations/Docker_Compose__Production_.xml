@@ -1,0 +1,20 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Docker Compose (Production)" type="docker-deploy" factoryName="docker-compose.deploy" server-name="Docker">
+    <deployment type="docker-compose.deploy">
+      <settings>
+        <option name="composeFilePaths">
+          <list>
+            <option value="$PROJECT_DIR$/docker-compose.yml" />
+          </list>
+        </option>
+        <option name="services">
+          <list>
+            <option value="app" />
+          </list>
+        </option>
+        <option name="commandLine" value="--build" />
+      </settings>
+    </deployment>
+    <method v="2" />
+  </configuration>
+</component>
