@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5005:5005"
+    environment:
+      # 容器內 JVM 開啟 JDWP，讓本機 IDEA 附加除錯
+      JAVA_TOOL_OPTIONS: >-
+        -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
